@@ -1,13 +1,31 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
+:root {
+  --background-light: #f6f7ff;
+  --background-dark: #181c24;
+  --surface-light: #fff;
+  --surface-dark: #232735;
+  --text-light: #2d405f;
+  --text-dark: #e2e5fe;
+  --primary-light: #3b4ef8;
+  --primary-dark: #3b4ef8;
+  --accent-light: #eceefe;
+  --accent-dark: #24294d;
+  --muted-light: #444444;
+  --muted-dark: #aabbd7;
+}
+
 html {
   scroll-behavior: smooth;
+  background: var(--background-light);
 }
 body {
   font-family: "Open Sans", sans-serif;
   color: #444444;
+  background: var(--background-light);
 }
+
 
 a {
   color: #3b4ef8;
@@ -21,6 +39,7 @@ a:hover {
 h1, h2, h3, h4, h5, h6 {
   font-family: "Krub", sans-serif;
 }
+
 
 /*--------------------------------------------------------------
 # Back to top button
@@ -50,6 +69,7 @@ h1, h2, h3, h4, h5, h6 {
   background: #0a22f6;
   color: #fff;
 }
+
 
 /*--------------------------------------------------------------
 # Preloader
@@ -96,6 +116,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: rotate(360deg);
   }
 }
+
 
 /*--------------------------------------------------------------
 # Disable aos animation delay on mobile devices
@@ -145,18 +166,15 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
     letter-spacing: 1px;
     font-family: "Poppins", sans-serif;
-  }
-  
+  } 
   #header .logo a {
     color: #2d405f;
     text-transform: uppercase;
-  }
-  
+  } 
   #header .logo img {
     max-height: 40px;
   }
 }
-
 
 /*--------------------------------------------------------------
 # Navigation Menu
@@ -269,6 +287,7 @@ h1, h2, h3, h4, h5, h6 {
     content: "\ea9d";
   }
 }
+
 
 /* Get Started Button */
 .get-started-btn {
@@ -406,6 +425,7 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff;
 }
 
+
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
@@ -487,7 +507,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 36px;
     line-height: 42px;
     width: 100%;
-	margin-top: -180px;
+  margin-top: -180px;
   }
   #hero h2 {
     font-size: 20px;
@@ -495,9 +515,10 @@ h1, h2, h3, h4, h5, h6 {
   }
   #hero .hero-img {
     max-width: 90%;
-	margin-top: 50px;
+  margin-top: 50px;
   }
 }
+
 
 
 /*--------------------------------------------------------------
@@ -541,7 +562,6 @@ section {
   margin-bottom: 0;
 }
 
-
 /*--------------------------------------------------------------
 # about
 --------------------------------------------------------------*/
@@ -569,6 +589,7 @@ section {
   line-height: 28px;
   margin-bottom: 0;
 }
+
 
 /*--------------------------------------------------------------
 # Testimonials
@@ -741,6 +762,7 @@ section {
   bottom: 0;
   transition: bottom ease-in-out 0.4s;
 }
+
 
 /*--------------------------------------------------------------
 # Pricing
@@ -1230,4 +1252,174 @@ section {
   font-weight: 600;
   font-family: "Krub", sans-serif;
   letter-spacing: 0.5px;
+}
+
+/* ...keep your existing code before this line ... */
+
+/*--------------------------------------------------------------
+# DARK THEME OVERRIDES (ADDED SECTION AT THE END)
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Risk Explanation
+--------------------------------------------------------------*/
+.risk-explanation {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #3b4ef8;
+}
+
+.risk-explanation h3 {
+  color: #2d405f;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.risk-explanation h3 .icon {
+  font-size: 1.4em;
+}
+
+.risk-explanation p {
+  color: #4a4a4a;
+  margin: 0 0 15px 0;
+  line-height: 1.6;
+}
+
+.risk-explanation .risk-details {
+  background: rgba(59, 78, 248, 0.1);
+  border-radius: 6px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.risk-explanation .risk-details h4 {
+  margin-top: 0;
+  color: #3b4ef8;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.risk-explanation .risk-details p {
+  margin: 8px 0 0 0;
+  font-size: 0.95em;
+}
+
+.risk-explanation .safety-tips {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e1e4e8;
+}
+
+.risk-explanation .safety-tips h4 {
+  margin: 0 0 10px 0;
+  color: #2d405f;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.risk-explanation .safety-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.risk-explanation .safety-tips li {
+  margin-bottom: 5px;
+  color: #4a4a4a;
+}
+
+.risk-explanation .safety-tips li strong {
+  color: #2d405f;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  html, body {
+    background: var(--background-dark) !important;
+    color: var(--text-dark) !important;
+  }
+  section, .section-bg, .pricing .box, .faq .faq-list li, .team .member {
+    background: var(--surface-dark) !important;
+    color: var(--text-dark) !important;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.38) !important;
+  }
+  
+  .risk-explanation {
+    background: var(--surface-dark) !important;
+    color: var(--text-dark) !important;
+    border-left-color: #5c6bc0;
+  }
+  
+  .risk-explanation h3,
+  .risk-explanation .safety-tips h4,
+  .risk-explanation .safety-tips li strong {
+    color: var(--text-dark) !important;
+  }
+  
+  .risk-explanation p,
+  .risk-explanation .safety-tips li {
+    color: #d1d5db !important;
+  }
+  
+  .risk-explanation .risk-details {
+    background: rgba(92, 107, 192, 0.2) !important;
+  }
+  
+  .risk-explanation .risk-details h4 {
+    color: #7986cb !important;
+  }
+  
+  .risk-explanation .safety-tips {
+    border-top-color: #374151;
+  }
+  #header, #footer, .breadcrumbs {
+    background: var(--surface-dark) !important;
+    color: var(--text-dark) !important;
+    border-color: var(--accent-dark) !important;
+  }
+  .about, .faq {
+    background: #232735 !important;
+  }
+  .get-started-btn, .button3, .pricing .box .btn-buy, .pricing .featured .btn-buy {
+    background: var(--accent-dark) !important;
+    color: var(--text-dark) !important;
+    border: none !important;
+  }
+  .get-started-btn:hover, .button3:hover, .pricing .box .btn-buy:hover, .pricing .featured .btn-buy:hover {
+    background: var(--primary-dark) !important;
+    color: #fff !important;
+  }
+  a, .nav-menu a, .mobile-nav a, .portfolio-details .portfolio-info h3, .pricing .box h3, .section-title h2 {
+    color: var(--primary-dark) !important;
+  }
+  .nav-menu .drop-down ul, .mobile-nav, .contact .info-box, .contact .php-email-form {
+    background: var(--surface-dark) !important;
+    color: var(--text-dark) !important;
+  }
+  input, textarea, select {
+    background: #20243a !important;
+    color: #e2e5fe !important;
+    border-color: #343a40 !important;
+  }
+  .testimonials .testimonial-item {
+    background: #232735 !important;
+    color: #e2e5fe !important;
+  }
+  .nav-menu .drop-down ul a:hover, .nav-menu a:hover, .get-started-btn:hover, .mobile-nav a:hover, .nav-menu .active > a, .section-title h2::after {
+    color: #fff !important;
+    background: var(--primary-dark) !important;
+  }
+  .team .member {
+    background: #292d3e !important;
+    color: #e2e5fe !important;
+  }
 }

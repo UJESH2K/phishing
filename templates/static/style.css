@@ -1,0 +1,521 @@
+/* ==========================================================================
+   PhishDetector - style.css
+   Dark cyber theme with neon blue accent + optional light mode toggle
+   ========================================================================== */
+
+/* -------------------------
+   Root variables (dark primary)
+   ------------------------- */
+:root {
+  /* Primary neon palette */
+  --bg: #0b0f15;               /* main background (dark) */
+  --bg-2: #0f1720;             /* darker panel backgrounds */
+  --surface: #0f1724;          /* card / surface color */
+  --muted: #9aa8d6;            /* muted text */
+  --text: #e7eefb;             /* main text */
+  --accent: #2fb6ff;           /* neon cyan/blue accent */
+  --accent-2: #6a5cff;         /* purple highlight */
+  --danger: #ff4c6a;           /* red for unsafe */
+  --safe: #2ee6a8;             /* green for safe */
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+
+  /* sizes */
+  --radius: 12px;
+  --card-pad: 22px;
+
+  /* motion */
+  --fast: 160ms;
+  --med: 300ms;
+  --slow: 600ms;
+}
+
+/* -------------------------
+   Light theme overrides - toggled with .light on body
+   ------------------------- */
+body.light {
+  --bg: #f6f8ff;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --muted: #4a5568;
+  --text: #0b2235;
+  --accent: #3b4ef8;
+  --accent-2: #6c7afa;
+  --danger: #d6404a;
+  --safe: #138a66;
+  --glass: rgba(6,12,28,0.03);
+  --glass-2: rgba(6,12,28,0.02);
+}
+
+/* -------------------------
+   Global
+   ------------------------- */
+* { box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+html,body { height: 100%; margin: 0; padding: 0; font-family: "Inter", "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: radial-gradient(1200px 600px at 10% 10%, rgba(47,182,255,0.06), transparent), var(--bg); color: var(--text); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { opacity: 0.95; text-decoration: underline; }
+
+/* Containers */
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* -------------------------
+   Page layout elements
+   ------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+/* Logo */
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.navbar .logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(47,182,255,0.08), 0 2px 6px rgba(0,0,0,0.4) inset;
+}
+.navbar .logo span {
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  font-size: 18px;
+  color: var(--text);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* Theme toggle button */
+#themeToggle {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(47,182,255,0.04);
+  transition: transform var(--fast) ease, background var(--fast) ease;
+}
+#themeToggle:hover { transform: translateY(-2px); }
+
+/* -------------------------
+   Hero / Scanner area
+   ------------------------- */
+.hero {
+  min-height: calc(100vh - 88px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Scanner container card */
+.scanner-container {
+  width: 100%;
+  max-width: 980px;
+  border-radius: 18px;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 10px 40px rgba(2,6,12,0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon corner decorations */
+.scanner-container::before,
+.scanner-container::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  z-index: 0;
+  filter: blur(60px);
+  opacity: 0.12;
+}
+.scanner-container::before {
+  top: -160px;
+  left: -180px;
+  background: radial-gradient(circle at 30% 30%, var(--accent), transparent 40%);
+}
+.scanner-container::after {
+  right: -160px;
+  bottom: -160px;
+  background: radial-gradient(circle at 70% 70%, var(--accent-2), transparent 40%);
+}
+
+/* Title and subtitle */
+.title {
+  position: relative;
+  z-index: 1;
+  font-size: 28px;
+  margin: 0 0 6px 0;
+  color: var(--text);
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  letter-spacing: 0.8px;
+  display: inline-block;
+}
+.subtitle {
+  margin: 0 0 20px 0;
+  color: var(--muted);
+  font-size: 14px;
+  z-index: 1;
+}
+
+/* Scan form */
+#scanForm {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 1;
+  margin-bottom: 18px;
+}
+
+/* URL input */
+#urlInput {
+  flex: 1;
+  height: 52px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  color: var(--text);
+  outline: none;
+  font-size: 15px;
+  box-shadow: 0 6px 26px rgba(6, 10, 20, 0.5) inset;
+  transition: box-shadow var(--fast), transform var(--fast);
+}
+#urlInput::placeholder { color: rgba(255,255,255,0.35); }
+#urlInput:focus { box-shadow: 0 8px 40px rgba(47,182,255,0.08); transform: translateY(-2px); }
+
+/* Scan button */
+.scan-btn {
+  min-width: 160px;
+  height: 52px;
+  border-radius: 12px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  outline: none;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15px;
+  color: rgba(7,12,20,1);
+  background: linear-gradient(180deg, var(--accent), rgba(60,200,255,0.82));
+  box-shadow: 0 8px 30px rgba(47,182,255,0.12), 0 2px 6px rgba(0,0,0,0.6) inset;
+  transition: transform var(--fast), box-shadow var(--fast);
+}
+.scan-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(47,182,255,0.17); }
+
+/* Small hint below form */
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* -------------------------
+   Scan animation / progress
+   ------------------------- */
+.scan-animation {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 1;
+}
+
+/* Animated scanner line */
+.scanner-line {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 48px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) inset;
+}
+.scanner-line::before {
+  content: "";
+  position: absolute;
+  left: -120%;
+  top: 0;
+  width: 260%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(47,182,255,0.65), transparent);
+  transform: skewX(-15deg);
+  animation: scanner-sweep 1.3s linear infinite;
+}
+@keyframes scanner-sweep {
+  0% { left: -120%; }
+  100% { left: 120%; }
+}
+
+/* subtle text */
+.scan-animation p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* -------------------------
+   Result box
+   ------------------------- */
+.result-box {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(12,18,26,0.4), rgba(6,8,12,0.25));
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 36px rgba(0,0,0,0.55);
+  z-index: 1;
+  transition: transform var(--fast), opacity var(--fast);
+}
+
+/* safe and unsafe modifiers */
+.result-box.safe { border-left: 4px solid var(--safe); }
+.result-box.unsafe { border-left: 4px solid var(--danger); }
+
+/* status */
+#resultStatus {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* risk text container */
+#riskFactors {
+  margin: 8px 0 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* small details area for "details" */
+.result-box .meta {
+  margin-top: 12px;
+  display: flex;
+  gap: 14px;
+  color: rgba(255,255,255,0.45);
+  font-size: 13px;
+}
+
+/* visit button */
+.visit-btn {
+  margin-top: 14px;
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.02);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.03);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* -------------------------
+   Tiny helpers
+   ------------------------- */
+.hidden { display: none !important; }
+.center { text-align: center; }
+
+/* -------------------------
+   Footer
+   ------------------------- */
+.footer {
+  margin-top: 40px;
+  padding: 22px 20px;
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+/* -------------------------
+   Responsive breakpoints
+   ------------------------- */
+@media (max-width: 920px) {
+  .scanner-container { padding: 18px; border-radius: 14px; }
+  #urlInput { height: 48px; font-size: 14px; }
+  .scan-btn { min-width: 132px; height: 48px; font-size: 14px; }
+  .title { font-size: 22px; }
+  .subtitle { font-size: 13px; }
+}
+@media (max-width: 640px) {
+  .navbar { padding: 10px; }
+  .navbar .logo span { display: none; }
+  #scanForm { flex-direction: column; align-items: stretch; gap: 12px; }
+  .scan-btn { width: 100%; min-width: 0; }
+  .scanner-container { padding: 16px; }
+}
+
+/* -------------------------
+   Accessibility focus outlines
+   ------------------------- */
+:focus { outline: 3px solid rgba(47,182,255,0.12); outline-offset: 2px; }
+
+/* ==========================================================================
+   Risk Explanation Card Styles (Gemini output panel)
+   ========================================================================== */
+.risk-card {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+}
+
+/* heading inside risk */
+.risk-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  color: var(--text);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* risk list */
+.risk-list {
+  margin: 10px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+}
+.risk-list li {
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(47,182,255,0.02), rgba(107,92,255,0.01));
+  border: 1px solid rgba(255,255,255,0.02);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* risk badge chips */
+.risk-chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.02);
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.02);
+  margin-right: 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* -------------------------
+   Neon focus effect for accent elements (glow)
+   ------------------------- */
+.glow {
+  position: relative;
+  z-index: 2;
+  transition: box-shadow var(--fast), transform var(--fast);
+}
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 10px;
+  z-index: -1;
+  filter: blur(18px);
+  opacity: 0.9;
+  background: radial-gradient(200px 80px at 10% 0%, rgba(47,182,255,0.12), transparent 30%);
+}
+
+/* -------------------------
+   Extra fancy background animated grid (subtle)
+   ------------------------- */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(transparent 95%, rgba(255,255,255,0.01) 95%),
+    linear-gradient(90deg, transparent 95%, rgba(255,255,255,0.01) 95%);
+  background-size: 36px 36px, 36px 36px;
+  opacity: 0.04;
+  mix-blend-mode: soft-light;
+}
+
+/* -------------------------
+   Tiny animations for entry
+   ------------------------- */
+@keyframes floatUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.scanner-container { animation: floatUp 420ms ease both; }
+
+/* ==========================================================================
+   Additional Utility classes & fallbacks
+   ========================================================================== */
+
+/* Inline status badges */
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.badge.safe { background: rgba(46,230,168,0.12); color: var(--safe); border: 1px solid rgba(46,230,168,0.06); }
+.badge.unsafe { background: rgba(255,76,106,0.08); color: var(--danger); border: 1px solid rgba(255,76,106,0.06); }
+
+/* Code block style (if you print snippets) */
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  background: rgba(255,255,255,0.02);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Small form label */
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* -------------------------
+   Print and small-screen optimizations
+   ------------------------- */
+@media print {
+  .scanner-container, .navbar, .footer { box-shadow: none !important; background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact; }
+}
+
+/* ==========================================================================
+   END of style.css
+   ========================================================================== */

@@ -23,48 +23,81 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
   <!-- Template Main CSS File -->
-  <link href="static/style.css" rel="stylesheet">
+  <link href="static\style.css" rel="stylesheet">
 </head>
 
 <body>
 
   <!-- ======= Header ======= -->
   <header id="header" class="fixed-top">
-    <div class="container d-flex align-items-center">
-      
-      <h1 class="logo mr-auto"><a href="{{ url_for('home') }}">PhishDetector</a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <a href="{{ url_for('home') }}" class="logo mr-auto"><img src="static/assets/img/newlogo.jpg" alt="" class="img-fluid"></a>
+    <div class="container d-flex align-items-center justify-content-between">
 
-      <nav class="nav-menu d-none d-lg-block">
-        <ul>
-          <li class="active"><a href="{{ url_for('home') }}">Home</a></li>
-          <li><a onclick="scrolldiv()">About</a></li>
-          <li><a href="{{ url_for('usecases') }}" target="_blank" rel="no-openner no-referrer">Usecases</a></li>
-          <li class="drop-down"><a href="{{ url_for('home') }}">Help</a>
-            <ul>
-              <li class="drop-down"><a href="#">Report Phishing Cases</a>
+      <!-- Logo: image + text (keeps your original commented options available) -->
+      <div class="d-flex align-items-center logo-wrap">
+        <a href="{{ url_for('home') }}" class="logo d-flex align-items-center">
+          <img src="static/assets/img/newlogo.jpg" alt="PhishDetector Logo" class="img-fluid" style="max-height:44px; margin-right:10px;">
+          <span class="site-title">PhishDetector</span>
+        </a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button id="mobile-nav-toggle" class="mobile-nav-toggle d-lg-none" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="icofont-navigation-menu"></i>
+      </button>
+
+      <!-- Desktop & mobile menu -->
+      <nav id="nav-menu" class="nav-menu d-none d-lg-block" aria-label="Primary">
+        <ul class="d-flex align-items-center">
+          <li class="nav-item active"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="scrolldiv()">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('usecases') }}" target="_blank" rel="noopener noreferrer">Usecases</a></li>
+
+          <li class="nav-item drop-down">
+            <a class="nav-link" href="{{ url_for('home') }}">Help <i class="icofont-rounded-down"></i></a>
+            <ul class="submenu">
+              <li class="drop-down">
+                <a href="#">Report Phishing Cases</a>
                 <ul>
-                  <li><a href="https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en" target="_blank">Google Safe Browsing</a></li>
-                  <li><a href="https://support.google.com/websearch/answer/106318" target="_blank">Google Support</a></li>
-                </ul>
-              </li>              
-              <li class="drop-down"><a href="#">Take Phishing Quiz</a>
-                <ul>
-                  <li><a href="https://www.phishingbox.com/phishing-iq-test" target="_blank">Phishingbox</a></li>
-                  <li><a href="https://www.intradyn.com/phishing-quiz/" target="_blank">Intradyn</a></li>
+                  <li><a href="https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a></li>
+                  <li><a href="https://support.google.com/websearch/answer/106318" target="_blank" rel="noopener noreferrer">Google Support</a></li>
                 </ul>
               </li>
-              <!-- <li><a href="#">For Future Reference</a></li> -->
+              <li class="drop-down">
+                <a href="#">Take Phishing Quiz</a>
+                <ul>
+                  <li><a href="https://www.phishingbox.com/phishing-iq-test" target="_blank" rel="noopener noreferrer">Phishingbox</a></li>
+                  <li><a href="https://www.intradyn.com/phishing-quiz/" target="_blank" rel="noopener noreferrer">Intradyn</a></li>
+                </ul>
+              </li>
             </ul>
           </li>
-          <!-- <li><a href="#">Future Reference</a></li> -->
-
         </ul>
       </nav><!-- .nav-menu -->
 
-      <a href="static\assets\Phishing Website Identification.pdf" class="get-started-btn scrollto" download="nofallmagaguide">Download Guide <i class='bx bxs-download'></i></a>
+      <!-- Right-side CTA (keeps your original download link and behavior) -->
+      <div class="header-cta d-none d-lg-block">
+        <a href="static\assets\Phishing Website Identification.pdf" class="get-started-btn scrollto" download="nofallmagaguide">Download Guide <i class='bx bxs-download'></i></a>
+      </div>
 
+      <!-- Mobile nav overlay (hidden by default) -->
+      <div id="mobile-nav" class="mobile-nav d-lg-none" aria-hidden="true">
+        <ul>
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="javascript:void(0)" onclick="scrolldiv()">About</a></li>
+          <li><a href="{{ url_for('usecases') }}">Usecases</a></li>
+          <li class="mobile-drop">
+            <a href="#">Help</a>
+            <ul>
+              <li><a href="https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en" target="_blank">Google Safe Browsing</a></li>
+              <li><a href="https://support.google.com/websearch/answer/106318" target="_blank">Google Support</a></li>
+              <li><a href="https://www.phishingbox.com/phishing-iq-test" target="_blank">Phishingbox</a></li>
+              <li><a href="https://www.intradyn.com/phishing-quiz/" target="_blank">Intradyn</a></li>
+            </ul>
+          </li>
+          <li class="mobile-cta"><a href="static\assets\Phishing Website Identification.pdf" download="nofallmagaguide">Download Guide</a></li>
+        </ul>
+      </div>
+      <div id="mobile-nav-overlay" class="mobile-nav-overly d-none"></div>
     </div>
   </header><!-- End Header -->
 
@@ -80,19 +113,43 @@
           </div>
         </div>
         <div class="text-center"><button type="submit">Scan URL</button></div>
-        <p>
+        <div class="result-container">
           {% if name %}
-          <b><p>{{name[0]}}</p></b>
-          <h2 style="color:blue;">Website is {{name[1]}} to use</h2><br>
-            {% if name[3] %}
-            <button class="button1" onclick="window.open('{{name[0]}}')" target="_blank" >{{name[2]}}</button><br>
-            {% else %}
-            <button class="button2" onclick="window.open('{{name[0]}}')" target="_blank" >{{name[2]}}</button><br>
-            {% endif %}
+            <div class="result-card {% if name[1] == 'safe' %}safe{% else %}unsafe{% endif %}">
+              <h3>{{ name[0] }}</h3>
+              <h2 class="status-{{ name[1] }}">
+                <i class="bx {% if name[1] == 'safe' %}bx-check-circle{% else %}bx-error-circle{% endif %}"></i>
+                Website is {{ name[1] }} to use
+              </h2>
+              
+              {% if name[1] != 'safe' and name|length > 4 %}
+                <div class="risk-explanation">
+                  <h4><i class="bx bx-info-circle"></i> Risk Analysis:</h4>
+                  <p>{{ name[4] }}</p>
+                  
+                  <div class="safety-tips">
+                    <h5><i class="bx bx-shield-quarter"></i> Safety Recommendations:</h5>
+                    <ul>
+                      <li>Do not enter any personal or financial information</li>
+                      <li>Verify the website URL carefully for misspellings</li>
+                      <li>Look for the padlock icon in the address bar</li>
+                      <li>If unsure, leave the site immediately</li>
+                    </ul>
+                  </div>
+                </div>
+              {% endif %}
+              
+              <a href="{{ name[0] }}" 
+                 class="visit-btn {% if name[1] == 'safe' %}safe{% else %}unsafe{% endif %}" 
+                 target="_blank" 
+                 rel="noopener noreferrer">
+                {{ name[2] }}
+              </a>
+            </div>
           {% endif %}
-      </p>
+        </div>
       </form> 
-      <img src="static\assets\img\Phishing.gif" class="img-fluid hero-img" alt="" data-aos="zoom-in" data-aos-delay="150"><br><br><br>
+      <img src="sPhishing.giftatic\assets\img\" class="img-fluid hero-img" alt="" data-aos="zoom-in" data-aos-delay="150"><br><br><br>
     </div>
     <script>
         
@@ -155,7 +212,7 @@
                       <i class='bx bxs-chevron-right-circle icon-circle'></i> <b>Other phishing Technique</b> <i class='bx bxs-hand-down'></i><br><br>
                       <i class='bx bx-right-arrow-alt icon-arrrow'></i> <b>Angler Phishing:</b> This cyberattack comes by way of social media. It may involve fake URLs, instant messages or profiles used to obtain sensitive data. Attackers also peruse social profiles to glean any personal information they can use for social engineering. <br><br>
                       <i class='bx bx-right-arrow-alt icon-arrrow'></i> <b>Clone Phishing:</b> Clone phishing involves exact duplication of an email to make it appear as legitimate as possible.<br><br>
-                      <i class='bx bx-right-arrow-alt icon-arrrow'></i> <b>Domain Spoofing:</b> In this category of phishing, the attacker forges a company domain, which makes the email appear to be from that company.<br><br>
+                      <i class='bx bx-right-arrow-alt icon_arrrow'></i> <b>Domain Spoofing:</b> In this category of phishing, the attacker forges a company domain, which makes the email appear to be from that company.<br><br>
                       <i class='bx bx-right-arrow-alt icon-arrrow'></i> <b>Email Phishing:</b> Phishing emails are often the first to come to mind when people hear the term phishing. Attackers send an illegitimate email asking for personal information or login credentials.<br><br>
                       <i class='bx bx-right-arrow-alt icon-arrrow'></i> <b>Search Engine Phishing:</b> Rather than sending correspondence to you to gain information, search engine fishing involves creating a website that mimics a legitimate site. Site visitors are asked to download products that are infected with malware or provide personal information in forms that go to the attacker.<br><br>
                       <i class='bx bx-right-arrow-alt icon-arrrow'></i> <b>Smishing:</b> Combine SMS with phishing and you have the technique called smishing. With smishing, attackers send fraudulent text messages in an attempt to gather information like credit card numbers or passwords.<br><br>
@@ -165,7 +222,7 @@
                   </p>
                 </div>
               </li>              
-              
+
               <li data-aos="fade-up" data-aos-delay="200">
                 <i class="bx bx-help-circle icon-help"></i> <a data-toggle="collapse" href="#faq-list-4" class="collapsed">How to Prevent and Protect Against Phishing As An End-user<i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                 <div id="faq-list-4" class="collapse" data-parent=".faq-list">
@@ -185,7 +242,7 @@
                   </p>
                 </div>
               </li>              
-              
+
               <li data-aos="fade-up" data-aos-delay="200">
                 <i class="bx bx-help-circle icon-help"></i> <a data-toggle="collapse" href="#faq-list-5" class="collapsed">How to Prevent and Protect Against Phishing As A Company<i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                 <div id="faq-list-5" class="collapse" data-parent=".faq-list">
@@ -217,9 +274,7 @@
                 <p>Phishing is an internet scam in which an attacker sends out fake messages that look to come from a trusted source. A URL or file will be included in the mail, which when clicked will steal personal information or infect a computer with a virus. Phish Detector is a project
                     which aims to help reduce phishing attack by helping internet users authenticate URL link by testing if it is phishing or legitimate. The progress of validating a Website URL for phishing or legitimate has gone through several Machine learning models. 
                     </p>                
-                    
-                    <h3>About Us</h3>
-                    <p>This Project is done by Final Year Students of Computer Science and Engineering at G Pulla Reddy Engineering College<br><br><h5 style="color:white;"><b>K Asrith<br>B Hemanth<br>B Lingesh<br><br><h6>Guided By</h6><h5>Sri M Anand</h5></b></p></p>
+                
               </div>
       
             </div>
@@ -251,19 +306,53 @@
   <!-- Vendor JS Files -->
   <script src="static/assets/vendor/jquery/jquery.min.js"></script>
   <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+  <script src="static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="static/assets/vendor/waypoints/jquery.waypoints.min.js"></script>
+  <script src="static/assets/vendor/counterup/counterup.min.js"></script>
   <script src="static/assets/vendor/owl.carousel/owl.carousel.min.js"></script>
   <script src="static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="static/assets/vendor/venobox/venobox.min.js"></script>
   <script src="static/assets/vendor/aos/aos.js"></script>
-  <script>
-    function scrolldiv() {
-        var elem = document.getElementById("about");
-        elem.scrollIntoView();
-    }
-  </script>
 
-  <!-- Template Main JS File -->
-  <script src="static/assets/js/main.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+
+    // Mobile nav toggle logic (keeps simple, unobtrusive)
+    (function() {
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const overlay = document.getElementById('mobile-nav-overlay');
+
+      function openMobileNav() {
+        mobileNav.classList.remove('d-none');
+        overlay.classList.remove('d-none');
+        toggle.setAttribute('aria-expanded', 'true');
+        overlay.style.display = 'block';
+      }
+      function closeMobileNav() {
+        mobileNav.classList.add('d-none');
+        overlay.classList.add('d-none');
+        toggle.setAttribute('aria-expanded', 'false');
+        overlay.style.display = 'none';
+      }
+
+      toggle && toggle.addEventListener('click', function(e) {
+        if (mobileNav.classList.contains('d-none')) openMobileNav();
+        else closeMobileNav();
+      });
+
+      overlay && overlay.addEventListener('click', closeMobileNav);
+
+      // Close mobile nav when clicking a link
+      document.querySelectorAll('#mobile-nav a').forEach(a => {
+        a.addEventListener('click', closeMobileNav);
+      });
+    })();
+  </script>
 
 </body>
 
